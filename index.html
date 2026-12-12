@@ -48,9 +48,8 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 900px 500px at 15% -10%, rgba(255, 79, 163, 0.22), transparent 70%),
-        radial-gradient(ellipse 700px 420px at 85% 10%, rgba(255, 127, 190, 0.14), transparent 70%),
-        radial-gradient(ellipse 600px 500px at 50% 110%, rgba(255, 79, 163, 0.10), transparent 70%);
+        radial-gradient(ellipse 800px 420px at 10% -10%, rgba(255, 79, 163, 0.14), transparent 70%),
+        radial-gradient(ellipse 600px 360px at 90% 0%, rgba(255, 127, 190, 0.08), transparent 70%);
       pointer-events: none;
       z-index: -2;
     }
@@ -59,12 +58,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 127, 190, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 127, 190, 0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 30%, transparent 100%);
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255, 79, 163, 0.06), transparent 70%);
       pointer-events: none;
       z-index: -1;
     }
@@ -114,10 +108,9 @@
       border-radius: 10px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(255, 79, 163, 0.22), rgba(255, 79, 163, 0.06));
+      background: rgba(255, 79, 163, 0.1);
       border: 1px solid var(--border-strong);
       color: var(--pink-soft);
-      box-shadow: 0 0 24px rgba(255, 79, 163, 0.18);
       font-size: 1rem;
       flex-shrink: 0;
     }
@@ -142,20 +135,9 @@
 
     .nav-links a:hover { color: var(--text); }
 
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 2px;
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(90deg, var(--pink), transparent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform var(--transition);
+    .nav-links a:hover {
+      color: var(--pink-soft);
     }
-
-    .nav-links a:hover::after { transform: scaleX(1); }
 
     /* Hero */
     .hero {
@@ -206,11 +188,7 @@
     }
 
     .title-gradient {
-      background: linear-gradient(135deg, #fff5fa 0%, #ffb3d9 35%, #ff4fa3 70%, #ff8fc6 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 28px rgba(255, 79, 163, 0.18));
+      color: #ff7fbe;
     }
 
     .hero-lead {
@@ -237,26 +215,23 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 14px 22px;
-      border-radius: 12px;
+      padding: 13px 20px;
+      border-radius: 10px;
       font-size: 0.95rem;
       font-weight: 600;
       border: 1px solid transparent;
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition), color var(--transition);
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
       cursor: pointer;
       min-height: 48px;
     }
 
-    .btn:hover { transform: translateY(-2px); }
-
     .btn-primary {
-      background: linear-gradient(135deg, #ff5aa8, #ff3f96);
+      background: #ff5ea8;
       color: #1a0812;
-      box-shadow: 0 10px 30px rgba(255, 79, 163, 0.28);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 14px 36px rgba(255, 79, 163, 0.36);
+      background: #ff76b6;
     }
 
     .btn-secondary {
@@ -278,45 +253,27 @@
 
     /* Hero side panel */
     .hero-panel {
-      background: linear-gradient(180deg, rgba(26, 20, 31, 0.9), rgba(20, 16, 23, 0.9));
+      background: var(--bg-elev);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 16px;
       padding: 28px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 220px;
-      height: 220px;
-      background: radial-gradient(circle, rgba(255, 79, 163, 0.28), transparent 68%);
-      pointer-events: none;
     }
 
     .terminal-bar {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 22px;
-      padding-bottom: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
       border-bottom: 1px solid rgba(255, 127, 190, 0.1);
     }
 
     .terminal-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: rgba(255, 127, 190, 0.25);
+      background: rgba(255, 127, 190, 0.35);
     }
-
-    .terminal-dot:nth-child(1) { background: #ff5f7a; }
-    .terminal-dot:nth-child(2) { background: #ffb3c7; }
-    .terminal-dot:nth-child(3) { background: #ff7fbe; }
 
     .terminal-title {
       margin-left: auto;
@@ -395,20 +352,12 @@
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(24, 19, 28, 0.88), rgba(18, 14, 21, 0.92));
+      background: var(--bg-elev);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 30px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
       position: relative;
       overflow: hidden;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 127, 190, 0.3);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(255, 79, 163, 0.06);
     }
 
     .card-icon {
@@ -457,9 +406,6 @@
     .card p + p { margin-top: 14px; }
 
     .pigger-card {
-      background:
-        radial-gradient(ellipse 300px 200px at 100% 0%, rgba(255, 79, 163, 0.16), transparent 70%),
-        linear-gradient(180deg, rgba(28, 20, 32, 0.95), rgba(18, 14, 21, 0.95));
       border-color: rgba(255, 79, 163, 0.24);
     }
 
@@ -591,7 +537,6 @@
       background: rgba(255, 79, 163, 0.08);
       border-color: rgba(255, 79, 163, 0.3);
       color: #fff5fa;
-      transform: translateX(2px);
     }
 
     .social-link svg {
@@ -625,12 +570,9 @@
       justify-content: space-between;
       gap: 28px;
       padding: 32px 34px;
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse 400px 220px at 0% 50%, rgba(255, 79, 163, 0.18), transparent 70%),
-        linear-gradient(180deg, rgba(26, 20, 31, 0.95), rgba(18, 14, 21, 0.95));
+      border-radius: 18px;
+      background: var(--bg-elev);
       border: 1px solid rgba(255, 79, 163, 0.2);
-      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.2);
     }
 
     .cta-box h2 {
@@ -733,8 +675,7 @@
           <p class="eyebrow">CTF Team / Security Research</p>
           <h1><span class="title-gradient">Pigaz</span></h1>
           <p class="hero-lead">
-            Мы — CTF-команда, которая любит ломать, разбирать и понимать, как всё устроено.
-            Разрабатываем <strong>Pigger</strong> — пентест-агент для автоматизации задач безопасности.
+            CTF-команда. Исследуем безопасность и разрабатываем <strong>Pigger</strong> — пентест-агент для автоматизации рутины.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#team">
@@ -783,8 +724,7 @@
             <h2>Команда, которая строит и ломает</h2>
           </div>
           <p class="section-desc">
-            Участвуем в CTF-соревнованиях, прокачиваем навыки в безопасности и создаём инструменты,
-            которые делают пентест быстрее и умнее.
+            Участвуем в CTF и делаем инструменты для практической безопасности.
           </p>
         </div>
 
@@ -803,11 +743,7 @@
             </div>
             <h3>Pigaz</h3>
             <p>
-              Небольшая и сплочённая CTF-команда. Мы исследуем уязвимости, решаем сложные задачи
-              и превращаем опыт соревнований в практические инструменты.
-            </p>
-            <p>
-              Наш подход простой: любопытство, техническая глубина и желание делать вещи по-настоящему хорошо.
+              CTF-команда. Решаем задачи, исследуем уязвимости и делимся опытом через инструменты, которые сами используем.
             </p>
           </article>
 
@@ -817,8 +753,7 @@
             </div>
             <h3>Pigger</h3>
             <p>
-              Пентест-агент, который мы разрабатываем. Pigger создан, чтобы помогать автоматизировать
-              рутинные шаги при тестировании на проникновение и ускорять поиск уязвимостей.
+              Пентест-агент, который мы разрабатываем. Помогает автоматизировать рутинные шаги при тестировании на проникновение.
             </p>
             <div class="tag-list" aria-label="Теги проекта">
               <span class="tag">pentest</span>
@@ -841,7 +776,7 @@
             <p class="nick-list">Nikkkaaws · qorkq · skycat</p>
           </div>
           <p class="section-desc">
-            Три человека, один общий фокус — безопасность, CTF и разработка Pigger.
+            Состав команды и направления.
           </p>
         </div>
 
@@ -956,7 +891,7 @@
         <div class="cta-box">
           <div>
             <h2>Pigaz & Pigger</h2>
-            <p>CTF-команда Pigaz и разработка пентест-агента Pigger. Следите за новостями в наших Telegram-каналах.</p>
+            <p>Новости команды и проекта — в Telegram.</p>
           </div>
           <div class="cta-actions">
             <a class="btn btn-primary" href="https://t.me/pigazCTF" target="_blank" rel="noopener noreferrer">
